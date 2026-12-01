@@ -36,7 +36,7 @@ The gateway itself is registered as a CIS-8004 agent, so callers can verify *us*
 
 ## Status (spike, 1 Dec 2026)
 
-Proven end-to-end on testnet — see [`SPIKE.md`](SPIKE.md) in the workspace notes and the `spike/` scripts:
+Proven end-to-end on testnet — see [`SPIKE.md`](SPIKE.md) and the `spike/` scripts:
 
 - ✅ SDK connectivity to testnet gRPC (`grpc.testnet.concordium.com:20000`), protocol v10
 - ✅ Headless testnet identity issuance + account creation (no browser wallet), faucet-funded with 20,000 CCD
@@ -45,6 +45,8 @@ Proven end-to-end on testnet — see [`SPIKE.md`](SPIKE.md) in the workspace not
   - Module: `028a79fb0791f80c6f01677390b7748ad80a4f0926b893d2bf3bc6a50abbcc78`
   - Instance: `<13196, 0>` — `view` returns `count=1`, head hash of the first anchored record
 - ✅ Agent Registry testnet contracts verified live (CIS-8004 `<12802,0>`, CIS-8 `<12801,0>`); MCP tool surface enumerated
+- ✅ **Gateway registered as CIS-8004 agent #1614** (badge `JyP9VMoEzRPJjvqhmRMvG`, Active) — register tx `f9b63d55…`, badge pinned via `setAgentURI` tx `2d313d24…`; verify: https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VMoEzRPJjvqhmRMvG?network=testnet
+- ✅ Caller demo account funded: `3BMP2fx9LNxWh93Ytunot2GSbVrqESNNPaYKAeHBwADZKiudfh` (20,000 CCD)
 - 🔨 Build phase (2–9 Dec): gateway service, x402 charge flow, caller demo agent, audit-chain verifier, MCP server, demo video
 
 Explorer links (CCDExplorer testnet):
