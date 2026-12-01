@@ -1,0 +1,14 @@
+node_modules/
+wallet-secret.json
+identity.json
+id-request.json
+issuance-url.txt
+issuance-url-v1.txt
+verifier*.html
+verifier-url.txt
+submit-fields.txt
+identity-response.json
+ip_info.json
+target/
+*.wasm.v1
+.DS_Store

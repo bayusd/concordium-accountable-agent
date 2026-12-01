@@ -1,0 +1,14 @@
+[package]
+name = "audit-anchor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+concordium-std = "11"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"

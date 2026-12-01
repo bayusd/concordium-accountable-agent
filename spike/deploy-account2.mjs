@@ -1,0 +1,21 @@
+import { makeClient } from './client.mjs';
+import { createCredentialPayload, signCredentialTransaction, serializeCredentialDeploymentPayload, getAccountAddress, ConcordiumHdWallet, TransactionExpiry, AccountAddress } from '@concordium/web-sdk';
+import fs from 'node:fs';
+const identityIndex = Number(process.argv[2] ?? 1);
+const secret = JSON.parse(fs.readFileSync('wallet-secret.json','utf8'));
+const ipData = JSON.parse(fs.readFileSync('ip_info.json','utf8'));
+const entry = ipData.find(e=>e.ipInfo.ipIdentity===0);
+const idFile = identityIndex===0 ? 'identity.json' : `identity-${identityIndex}.json`;
+const idObject = JSON.parse(fs.readFileSync(idFile,'utf8')).identityObject.value;
+const {client, server} = await makeClient();
+const globalContext = await client.getCryptographicParameters();
+const expiry = TransactionExpiry.fromDate(new Date(Date.now()+3600_000));
+const payload = createCredentialPayload({ ipInfo: entry.ipInfo, globalContext, arsInfos: entry.arsInfos, idObject, revealedAttributes: [], credNumber: 0, seedAsHex: secret.seedAsHex, net: 'Testnet', identityIndex }, expiry);
+const address = getAccountAddress(payload.unsignedCdi.credId);
+console.log('account address:', AccountAddress.toBase58(address));
+const sig = await signCredentialTransaction(payload, ConcordiumHdWallet.fromHex(secret.seedAsHex,'Testnet').getAccountSigningKey(0,identityIndex,0).toString('hex'));
+const hash = await client.sendCredentialDeploymentTransaction(serializeCredentialDeploymentPayload([sig], payload), expiry);
+console.log('credential deployment tx:', hash.toString());
+for (let i=0;i<24;i++){ await new Promise(r=>setTimeout(r,8000)); const st = await client.getBlockItemStatus(hash).catch(()=>null); if (st?.status==='finalized'){ console.log('finalized'); break; } }
+fs.writeFileSync(`account-${identityIndex}.json`, JSON.stringify({address: AccountAddress.toBase58(address), credId: payload.unsignedCdi.credId, credentialDeploymentTx: hash.toString(), network:'testnet', identityIndex},null,2));
+server.close(); process.exit(0);

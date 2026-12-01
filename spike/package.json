@@ -1,0 +1,12 @@
+{
+  "name": "concordium-accountable-agent-spike",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Concordium testnet spike: connectivity, headless account creation, audit-anchor contract deploy",
+  "dependencies": {
+    "@concordium/web-sdk": "12.1.0",
+    "@grpc/grpc-js": "^1.13.0",
+    "@scure/bip39": "^1.6.0"
+  }
+}
