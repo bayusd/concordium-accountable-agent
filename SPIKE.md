@@ -1,7 +1,7 @@
 # Concordium Spike — Accountable Agent Gateway
 
 **Date:** 1 Dec 2026 (WIB evening) · **Hackathon:** Concordium Trusted Agents (Encode Club), final deadline 9 Dec 2026 23:59 UTC, target submit **8 Dec**
-**Verdict: GO.** Every testnet path the build needs is proven working end-to-end: SDK connectivity, headless identity + funded accounts, contract build/deploy/call, Agent Registry registration + badge pinning (badge re-verification pending only GitHub CDN cache refresh of the pinned card — see §5).
+**Verdict: GO.** Every testnet path the build needs is proven working end-to-end: SDK connectivity, headless identity + funded accounts, contract build/deploy/call, Agent Registry registration + badge pinning with `badge_valid: true`.
 
 ## 1. Versions & endpoints (verified live)
 
@@ -79,7 +79,7 @@ Tx links: https://ccdexplorer.io/testnet/transaction/ab2556a84998f7f0b3d78f77362
 | Badge pin | `build_agent_badge` (tokenAddress filled) → new card SHA-256 `a5e5e8ba84efcd43f17ef00f6c9accc9f62efb2547c0a221dc0680b36dc4b1e9` → `setAgentURI` tx `2d313d243c5a88b0d5cd96f4309ccf265c3c84de2245b7e6e8d9d94ffff48b3d` |
 | Verify | https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VMoEzRPJjvqhmRMvG?network=testnet |
 
-**Pending:** at last check the badge verifier still fetched the pre-pin card bytes from GitHub's raw CDN cache (`card_sha256 9f8cef66…` vs on-chain `a5e5e8ba…`), so `badge_valid:false` purely on hash/tokenAddress freshness. The pinned card is pushed (commit `5b8f41e`, verified via GitHub API: size 3,158). Re-run the badge-check URL until CDN serves the new bytes — expect `badge_valid:true` with no further action. Build-phase lesson: host the production card somewhere without CDN lag (or accept ~5 min propagation after each `setAgentURI`).
+**Verified:** after GitHub's raw CDN refreshed (~10 min after the pin commit `5b8f41e`), the badge-check returns **`badge_valid: true`** (`card_sha256 a5e5e8ba…` == on-chain `metadata_hash`, all checks pass). Build-phase lesson: expect ~5–10 min CDN propagation after each `setAgentURI` when hosting on raw.githubusercontent, or host the production card somewhere without CDN lag.
 
 ## 5. Repo
 
