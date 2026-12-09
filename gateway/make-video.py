@@ -131,5 +131,5 @@ with open(concat, "w") as f:
         f.write(f"file '{p}'\nduration {dur}\n")
     f.write(f"file '{paths[-1]}'\n")
 out = os.path.join(HERE, "demo.mp4")
-os.system(f"ffmpeg -y -f concat -safe 0 -i {concat} -vsync vfr -pix_fmt yuv420p -r 30 -c:v libx264 -preset medium -crf 23 {out} >/dev/null 2>&1")
+os.system(f"ffmpeg -y -f concat -safe 0 -i {concat} -fps_mode cfr -pix_fmt yuv420p -r 30 -c:v libx264 -preset medium -crf 23 {out} >/dev/null 2>&1")
 print("wrote", out, os.path.getsize(out), "bytes")
