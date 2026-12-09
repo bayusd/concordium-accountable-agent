@@ -1,0 +1,79 @@
+{
+  "unbadged": {
+    "caller": "3UJ8y1npLTYw7ahoCiWVdmm1sErBipNJ3K49J8NHPJdE6hdPTN",
+    "httpStatus": 403,
+    "reason": "account has no registered agent in the CIS-8004 registry",
+    "auditSeq": 1
+  },
+  "challenge": {
+    "x402Version": 2,
+    "error": "payment required",
+    "resource": "/risk-check",
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "asset": "CCD",
+        "amount": "1000000",
+        "payTo": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "feePayer": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc"
+        }
+      }
+    ]
+  },
+  "challengeAgent": "2071",
+  "payment1": {
+    "tx": "53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0",
+    "sponsored": true,
+    "via": "x402 @x402/concordium exact, facilitator-sponsored",
+    "explorer": "https://ccdexplorer.io/testnet/transaction/53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0"
+  },
+  "served1": {
+    "httpStatus": 200,
+    "riskScore": 30,
+    "riskBand": "LOW-MEDIUM",
+    "auditSeq": 2
+  },
+  "payment2": {
+    "tx": "205fa878e8c2759c8bc15fcc7ecb3c5a21142953e1e41f791e06a69811954673",
+    "sponsored": true,
+    "via": "x402 @x402/concordium exact, facilitator-sponsored"
+  },
+  "served2": {
+    "httpStatus": 200,
+    "riskScore": 0,
+    "riskBand": "LOW",
+    "auditSeq": 3
+  },
+  "anchor": {
+    "anchorTx": "ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+    "explorer": "https://ccdexplorer.io/testnet/transaction/ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+    "anchoredHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+    "onChain": {
+      "count": "2",
+      "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    }
+  },
+  "verify": {
+    "chain": {
+      "ok": true,
+      "count": 3,
+      "head": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    },
+    "onChain": {
+      "count": "2",
+      "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    },
+    "headMatchesOnChain": true,
+    "verdict": "VERIFIED"
+  },
+  "tamper": {
+    "ok": false,
+    "brokenAt": 1,
+    "why": "record hash mismatch (record was modified)"
+  },
+  "auditHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+  "auditRecords": 3
+}
