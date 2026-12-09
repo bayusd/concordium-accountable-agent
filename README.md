@@ -25,7 +25,7 @@ The gateway itself is registered as a CIS-8004 agent (#1614), so callers can ver
 
 | Component | How |
 |---|---|
-| **Agent Registry (CIS-8004)** | Gateway registered as agent #1614; demo caller registered as agent #{{CALLER_TOKEN_ID}}; caller verification reads registry + badge state on testnet contract `<12802,0>` |
+| **Agent Registry (CIS-8004)** | Gateway registered as agent #1614; demo caller registered as agent #2071; caller verification reads registry + badge state on testnet contract `<12802,0>` |
 | **Verified by Concordium badge** | Badge check = on-chain status + Agent Card SHA-256 vs `metadata_hash` (REST `badge-check` / MCP `check_badge`) |
 | **x402 payments** | `@x402/concordium` exact scheme — server scheme builds requirements, client scheme builds the payment, facilitator scheme verifies + settles |
 | **Sponsored transactions (P10)** | Facilitator co-signs as sponsor and pays the CCD fee for every settlement |
@@ -40,11 +40,11 @@ Settlement in this build is **native CCD** through the official `@x402/concordiu
 ## Evidence (Concordium testnet)
 
 - **Gateway agent:** CIS-8004 #1614, badge `JyP9VMoEzRPJjvqhmRMvG`, `badge_valid: true` — https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VMoEzRPJjvqhmRMvG?network=testnet
-- **Caller agent:** CIS-8004 #{{CALLER_TOKEN_ID}}, badge `{{CALLER_BADGE}}` — https://agent-registry-mcp.concordium.com/v1/badge-check/{{CALLER_BADGE}}?network=testnet
+- **Caller agent:** CIS-8004 #2071, badge `JyP9UKcFXNiSVeMkPoRTB` — https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UKcFXNiSVeMkPoRTB?network=testnet
 - **Audit contract:** `<13196, 0>` — https://ccdexplorer.io/testnet/contract/13196/0
-- **Demo anchor tx:** https://ccdexplorer.io/testnet/transaction/{{ANCHOR_TX}}
-- **x402 settlement txs:** https://ccdexplorer.io/testnet/transaction/{{PAY_TX_1}} · https://ccdexplorer.io/testnet/transaction/{{PAY_TX_2}}
-- **Demo video (≤3 min):** {{VIDEO_URL}}
+- **Demo anchor tx:** https://ccdexplorer.io/testnet/transaction/ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88
+- **x402 settlement txs:** https://ccdexplorer.io/testnet/transaction/53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0 · https://ccdexplorer.io/testnet/transaction/205fa878e8c2759c8bc15fcc7ecb3c5a21142953e1e41f791e06a69811954673
+- **Demo video (≤3 min):** https://raw.githubusercontent.com/bayusd/concordium-accountable-agent/main/gateway/demo.mp4
 - **Demo transcript + summary:** `gateway/data/demo-output.txt`, `gateway/data/demo-summary.json`
 - **Audit log:** `gateway/data/audit-log.jsonl` (verify with `node gateway/verify.mjs`)
 
