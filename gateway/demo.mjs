@@ -13,7 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 8791;
 const BASE = `http://127.0.0.1:${PORT}`;
 const AUDIT_PATH = path.join(here, 'data', 'audit-log.jsonl');
-const SPIKE = path.join(here, '..', '..', '..', 'spike');
+const SPIKE = path.join(here, '..', '..', 'spike');
 
 const callerAgent = JSON.parse(fs.readFileSync(path.join(SPIKE, 'caller-agent.json'), 'utf8'));
 const unbadged = JSON.parse(fs.readFileSync(path.join(SPIKE, 'account-2.json'), 'utf8')).address;
