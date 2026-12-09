@@ -13,8 +13,8 @@ Caller agent                     Gateway                        Concordium testn
      |                              |     Active? card hash matches?     | Agent Registry MCP
      |                              |     owner == signer?               |
      |  3. 402 Payment Required     |                                    |
-     |<-----------------------------|     (x402 exact, PLT price)        |
-     |  4. Signed PLT transfer      |                                    |
+     |<-----------------------------|     (x402 exact, CCD price)        |
+     |  4. Signed CCD transfer      |                                    |
      |  (facilitator = sponsor)     |                                    |
      |----------------------------->|  5. Facilitator verifies +         |
      |                              |---- settles (sponsored tx) ------>| P10 sponsored tx
@@ -43,8 +43,8 @@ Rejections follow the same path minus payment/service: the rejection (reason cod
 
 ### Payment (x402 on Concordium)
 
-- Price is quoted in a Protocol-Level Token (PLT) via the x402 exact scheme (`@x402/concordium` server + facilitator roles).
-- The caller signs a PLT transfer naming the facilitator as **sponsor**; the facilitator verifies the payload against the scheme rules, co-signs, pays the CCD fee, and submits (Protocol 10 sponsored transactions). The caller needs no CCD balance — only the PLT it pays with.
+- Price is quoted in native CCD via the x402 exact scheme (PLT assets supported by the same flow; testnet PLT issuance is manual, see README) (`@x402/concordium` server + facilitator roles).
+- The caller builds and sender-signs a V1 sponsored transfer naming the facilitator as **sponsor**; the facilitator verifies the payload against the scheme 9 rules, co-signs, pays the CCD fee, and submits (Protocol 10 sponsored transactions). With a PLT price asset the caller needs no CCD balance at all.
 - Settlement is final before service execution (Concordium finality ~2 blocks). The payment tx hash is bound into the audit record, so "paid but not served" and "served but not paid" are both detectable after the fact.
 
 ### Audit anchoring (EU AI Act Art. 12 angle)
