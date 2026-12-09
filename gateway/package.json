@@ -1,0 +1,19 @@
+{
+  "name": "accountable-agent-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Accountable Agent Gateway \u2014 badge-verified, x402-paid agent service with on-chain audit anchoring (Concordium testnet)",
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node demo.mjs",
+    "verify": "node verify.mjs",
+    "mcp": "node mcp-server.mjs"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0"
+  },
+  "license": "MIT"
+}
