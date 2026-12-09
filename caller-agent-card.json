@@ -35,7 +35,7 @@
         "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
         "required": false,
         "params": {
-          "tokenAddress": null,
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UKcFXNiSVeMkPoRTB",
           "owner": {
             "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3BMP2fx9LNxWh93Ytunot2GSbVrqESNNPaYKAeHBwADZKiudfh"
           },
@@ -47,7 +47,7 @@
           "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
           "verification": {
             "service": "Concordium Agent Registry",
-            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/3BMP2fx9LNxWh93Ytunot2GSbVrqESNNPaYKAeHBwADZKiudfh",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UKcFXNiSVeMkPoRTB",
             "mcp": "https://agent-registry-mcp.concordium.com/mcp",
             "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
           }
@@ -58,5 +58,11 @@
   "provider": {
     "organization": "Accountable Agent Gateway demo (Concordium Trusted Agents Hackathon)",
     "url": "https://github.com/bayusd/concordium-accountable-agent"
-  }
+  },
+  "registrations": [
+    {
+      "agentId": 2071,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
 }
