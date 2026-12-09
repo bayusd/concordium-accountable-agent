@@ -1,0 +1,332 @@
+
+=== STEP 0: Gateway status — registered agent + audit contract ===
+{
+  "service": "Accountable Agent Gateway",
+  "network": "Concordium testnet",
+  "gatewayAccount": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc",
+  "gatewayAgent": {
+    "tokenId": 1614,
+    "badge": "JyP9VMoEzRPJjvqhmRMvG"
+  },
+  "agentCard": "https://raw.githubusercontent.com/bayusd/concordium-accountable-agent/main/agent-card.json",
+  "badgeCheck": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VMoEzRPJjvqhmRMvG?network=testnet",
+  "auditContract": "https://ccdexplorer.io/testnet/contract/13196/0",
+  "audit": {
+    "records": 0,
+    "head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "onChain": {
+      "count": "1",
+      "lastHash": "cece5527bf94c9177cb7f6b80de153976e49de181a8c89beb9344dfabc2a59b2"
+    }
+  },
+  "endpoints": [
+    "POST /risk-check",
+    "GET /audit",
+    "GET /audit/verify",
+    "POST /anchor"
+  ]
+}
+
+=== STEP 1: UNBADGED caller tries to buy a risk check ===
+caller (no CIS-8004 agent): 3UJ8y1npLTYw7ahoCiWVdmm1sErBipNJ3K49J8NHPJdE6hdPTN
+HTTP 403: {
+  "error": "caller not verified",
+  "reason": "account has no registered agent in the CIS-8004 registry",
+  "auditReceipt": {
+    "seq": 1,
+    "recordHash": "85cc258c7ab1f5d7e181d54e7c4c4b90e40fb27e3dc3cd21376413e81c0b749f",
+    "chainHead": "85cc258c7ab1f5d7e181d54e7c4c4b90e40fb27e3dc3cd21376413e81c0b749f",
+    "decision": "REJECTED"
+  }
+}
+
+=== STEP 2: BADGED caller requests without payment -> HTTP 402 challenge ===
+caller: 3BMP2fx9LNxWh93Ytunot2GSbVrqESNNPaYKAeHBwADZKiudfh  agent #2071  badge: JyP9UKcFXNiSVeMkPoRTB
+badge verify: https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UKcFXNiSVeMkPoRTB?network=testnet
+HTTP 402: {
+  "x402Version": 2,
+  "error": "payment required",
+  "resource": "/risk-check",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+      "asset": "CCD",
+      "amount": "1000000",
+      "payTo": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc",
+      "maxTimeoutSeconds": 600,
+      "extra": {
+        "feePayer": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc"
+      }
+    }
+  ]
+}
+
+=== STEP 3: Caller pays via x402 (@x402/concordium exact, CCD) — facilitator sponsors the fee ===
+x402 client built + sender-signed the V1 sponsored transfer (facilitator = gateway).
+facilitator will verify (9 rules), co-sign as sponsor, submit, wait for finalization.
+
+=== STEP 4: Caller retries with x402 payment -> SERVED (USDC on Base) ===
+settlement tx (facilitator-submitted): 53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0
+explorer: https://ccdexplorer.io/testnet/transaction/53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0
+HTTP 200: {
+  "result": {
+    "found": true,
+    "token": {
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    "pair": {
+      "chain": "base",
+      "dex": "alien-base",
+      "pairAddress": "0x0E635F8EeED4F7279d56692D552F034ECE136019",
+      "url": "https://dexscreener.com/base/0x0e635f8eeed4f7279d56692d552f034ece136019",
+      "priceUsd": "1.00018",
+      "liquidityUsd": 85420.57,
+      "volume24hUsd": 1380.91,
+      "fdvUsd": 4088418681,
+      "pairCreatedAt": "2024-09-02T12:04:59.000Z"
+    },
+    "pairsConsidered": 30,
+    "riskScore": 30,
+    "riskBand": "LOW-MEDIUM",
+    "factors": [
+      {
+        "label": "liquidity under $100k",
+        "value": 85420.57,
+        "points": 12
+      },
+      {
+        "label": "24h volume under $10k",
+        "value": 1380.91,
+        "points": 10
+      },
+      {
+        "label": "established pair",
+        "value": 827.7,
+        "points": 0
+      },
+      {
+        "label": "stable 24h price",
+        "value": 0,
+        "points": 0
+      },
+      {
+        "label": "balanced flow",
+        "value": {
+          "buys": 16,
+          "sells": 44
+        },
+        "points": 0
+      },
+      {
+        "label": "FDV/liquidity ratio above 100",
+        "value": 47862.2,
+        "points": 8
+      }
+    ],
+    "dataSource": "DexScreener public API (live)",
+    "checkedAt": "2026-12-09T05:28:52.981Z"
+  },
+  "callerAgent": {
+    "tokenId": 2071,
+    "badge": "JyP9UKcFXNiSVeMkPoRTB"
+  },
+  "auditReceipt": {
+    "seq": 2,
+    "recordHash": "21d5753c75043e726543f4e26d5d8d8a635e80d42efcc80a6c13d8b610edc4f8",
+    "chainHead": "21d5753c75043e726543f4e26d5d8d8a635e80d42efcc80a6c13d8b610edc4f8",
+    "decision": "SERVED"
+  }
+}
+
+=== STEP 5: Second paid request — a thin-liquidity token (search: PEPE) ===
+settlement tx: 205fa878e8c2759c8bc15fcc7ecb3c5a21142953e1e41f791e06a69811954673  explorer: https://ccdexplorer.io/testnet/transaction/205fa878e8c2759c8bc15fcc7ecb3c5a21142953e1e41f791e06a69811954673
+HTTP 200: {
+  "result": {
+    "found": true,
+    "token": {
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933"
+    },
+    "pair": {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pairAddress": "0xA43fe16908251ee70EF74718545e4FE6C5cCEc9f",
+      "url": "https://dexscreener.com/ethereum/0xa43fe16908251ee70ef74718545e4fe6c5ccec9f",
+      "priceUsd": "0.000003682",
+      "liquidityUsd": 21794339.91,
+      "volume24hUsd": 1577673.5,
+      "fdvUsd": 1523527794,
+      "priceChange24h": 2.86,
+      "pairCreatedAt": "2023-04-14T17:21:11.000Z"
+    },
+    "pairsConsidered": 30,
+    "riskScore": 0,
+    "riskBand": "LOW",
+    "factors": [
+      {
+        "label": "deep liquidity",
+        "value": 21794339.91,
+        "points": 0
+      },
+      {
+        "label": "healthy 24h volume",
+        "value": 1577673.5,
+        "points": 0
+      },
+      {
+        "label": "established pair",
+        "value": 1334.5,
+        "points": 0
+      },
+      {
+        "label": "stable 24h price",
+        "value": 2.86,
+        "points": 0
+      },
+      {
+        "label": "balanced flow",
+        "value": {
+          "buys": 674,
+          "sells": 801
+        },
+        "points": 0
+      },
+      {
+        "label": "FDV/liquidity ratio sane",
+        "value": 69.9,
+        "points": 0
+      }
+    ],
+    "dataSource": "DexScreener public API (live)",
+    "checkedAt": "2026-12-09T05:29:41.281Z"
+  },
+  "callerAgent": {
+    "tokenId": 2071,
+    "badge": "JyP9UKcFXNiSVeMkPoRTB"
+  },
+  "auditReceipt": {
+    "seq": 3,
+    "recordHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+    "chainHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+    "decision": "SERVED"
+  }
+}
+
+=== STEP 6: Anchor the audit-chain head on-chain ===
+{
+  "anchorTx": "ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+  "explorer": "https://ccdexplorer.io/testnet/transaction/ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+  "anchoredHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+  "onChain": {
+    "count": "2",
+    "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+  }
+}
+
+=== STEP 7: Verify: recompute chain vs on-chain anchor ===
+{
+  "chain": {
+    "ok": true,
+    "count": 3,
+    "head": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+  },
+  "onChain": {
+    "count": "2",
+    "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+  },
+  "headMatchesOnChain": true,
+  "verdict": "VERIFIED"
+}
+
+=== STEP 8: Tamper test: rewrite one past record in a copy -> verification must fail ===
+tampered chain verification: {"ok":false,"brokenAt":1,"why":"record hash mismatch (record was modified)"}
+
+=== STEP 9: Audit log (every decision, hash-chained) ===
+#1 REJECTED caller=3UJ8y1npLT… reason="account has no registered agent in the CIS-8004 registry" hash=85cc258c7ab1f5d7… prev=0000000000000000…
+#2 SERVED caller=3BMP2fx9LN… reason="badge valid (agent #2071), payment settled" hash=21d5753c75043e72… prev=85cc258c7ab1f5d7…
+#3 SERVED caller=3BMP2fx9LN… reason="badge valid (agent #2071), payment settled" hash=0246372da8eafaa3… prev=21d5753c75043e72…
+
+=== DEMO SUMMARY ===
+{
+  "unbadged": {
+    "caller": "3UJ8y1npLTYw7ahoCiWVdmm1sErBipNJ3K49J8NHPJdE6hdPTN",
+    "httpStatus": 403,
+    "reason": "account has no registered agent in the CIS-8004 registry",
+    "auditSeq": 1
+  },
+  "challenge": {
+    "x402Version": 2,
+    "error": "payment required",
+    "resource": "/risk-check",
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "asset": "CCD",
+        "amount": "1000000",
+        "payTo": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "feePayer": "4m17a7SSsHwbAZStF4jz4xQcX5ZHuw6q73rvhE3yKcnfTmTgZc"
+        }
+      }
+    ]
+  },
+  "challengeAgent": "2071",
+  "payment1": {
+    "tx": "53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0",
+    "sponsored": true,
+    "via": "x402 @x402/concordium exact, facilitator-sponsored",
+    "explorer": "https://ccdexplorer.io/testnet/transaction/53fd11e6fb8808b58116fc82832b5d92f55cd24ec71b62370aaf036510cc5dd0"
+  },
+  "served1": {
+    "httpStatus": 200,
+    "riskScore": 30,
+    "riskBand": "LOW-MEDIUM",
+    "auditSeq": 2
+  },
+  "payment2": {
+    "tx": "205fa878e8c2759c8bc15fcc7ecb3c5a21142953e1e41f791e06a69811954673",
+    "sponsored": true,
+    "via": "x402 @x402/concordium exact, facilitator-sponsored"
+  },
+  "served2": {
+    "httpStatus": 200,
+    "riskScore": 0,
+    "riskBand": "LOW",
+    "auditSeq": 3
+  },
+  "anchor": {
+    "anchorTx": "ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+    "explorer": "https://ccdexplorer.io/testnet/transaction/ae211836ca736de7fb21cd32c99376c69b34c6ed61eb665558d5d741b2bf5f88",
+    "anchoredHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+    "onChain": {
+      "count": "2",
+      "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    }
+  },
+  "verify": {
+    "chain": {
+      "ok": true,
+      "count": 3,
+      "head": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    },
+    "onChain": {
+      "count": "2",
+      "lastHash": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63"
+    },
+    "headMatchesOnChain": true,
+    "verdict": "VERIFIED"
+  },
+  "tamper": {
+    "ok": false,
+    "brokenAt": 1,
+    "why": "record hash mismatch (record was modified)"
+  },
+  "auditHead": "0246372da8eafaa3e256051692212b0089fc613142f31f3325b60a7dc22f6f63",
+  "auditRecords": 3
+}
