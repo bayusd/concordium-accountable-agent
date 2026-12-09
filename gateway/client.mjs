@@ -4,11 +4,10 @@
 // gRPC-web rides plain HTTPS so curl can carry it. On an unrestricted
 // network the same client works with the default fetch.
 import { ConcordiumGRPCWebClient } from '@concordium/web-sdk';
-import { curlFetch } from './lib/curl-fetch.mjs';
 
 export async function makeClient() {
+  // Default fetch (curl-backed fetch broke gRPC-web: "missing response body").
   const client = new ConcordiumGRPCWebClient('https://grpc.testnet.concordium.com', 20000, {
-    fetch: curlFetch,
     timeout: 60000,
   });
   return { client, server: { close() {} } };
